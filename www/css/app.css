@@ -1,0 +1,169 @@
+/*
+ * X3 Preloading Cordova - Styles
+ */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    color: #333;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.app {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* State Containers */
+.state-container {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.state-container h1 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    color: #2c3e50;
+    text-transform: none;
+}
+
+.status-text {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin: 10px 0;
+    text-transform: none;
+}
+
+/* Spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* User Info */
+.user-info {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.user-info p {
+    margin: 10px 0;
+    font-size: 16px;
+    text-transform: none;
+}
+
+.user-info strong {
+    display: inline-block;
+    width: 80px;
+    color: #555;
+}
+
+/* Actions */
+.actions {
+    margin: 30px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #3498db;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-transform: none;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+/* Debug Info */
+.debug-info {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ecf0f1;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.debug-info h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    color: #2c3e50;
+    text-transform: none;
+}
+
+.debug-info p {
+    margin: 8px 0;
+    font-size: 14px;
+    font-family: monospace;
+    text-transform: none;
+}
+
+.debug-info strong {
+    display: inline-block;
+    width: 120px;
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .app {
+        padding: 10px;
+    }
+    
+    .state-container {
+        padding: 20px;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .user-info strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+}
