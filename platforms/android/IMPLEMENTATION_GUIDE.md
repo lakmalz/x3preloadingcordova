@@ -1303,3 +1303,104 @@ Follow this guide step-by-step, test thoroughly, and you'll have an app that fee
 
 ```
 
+```java
+
+    /**
+     * Hide activity at creation time (called in onCreate)
+     */
+    private void makeActivityInvisibleAtCreation() {
+        // Method 1: Window transparency
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.alpha = 0.0f;
+        params.dimAmount = 0.0f;
+        getWindow().setAttributes(params);
+        
+        // Method 2: Hide decorView
+        View decorView = getWindow().getDecorView();
+        decorView.setAlpha(0.0f);
+        decorView.setVisibility(View.INVISIBLE);
+        
+        Log.d(TAG, "✓ Window hidden at creation (alpha=0, invisible)");
+    }
+
+    /**
+     * Hide all views (can be called anytime)
+     */
+    private void hideAllViews() {
+        // Hide window
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.alpha = 0.0f;
+        getWindow().setAttributes(params);
+        
+        // Hide decorView
+        View decorView = getWindow().getDecorView();
+        decorView.setAlpha(0.0f);
+        decorView.setVisibility(View.INVISIBLE);
+        
+        // Hide root view
+        View rootView = findViewById(android.R.id.content);
+        if (rootView != null) {
+            rootView.setAlpha(0.0f);
+            rootView.setVisibility(View.INVISIBLE);
+        }
+        
+        // Hide appView if available
+        if (appView != null && appView.getView() != null) {
+            appView.getView().setAlpha(0.0f);
+            appView.getView().setVisibility(View.INVISIBLE);
+        }
+        
+        Log.d(TAG, "✗ All views hidden");
+    }
+
+    /**
+     * Make activity visible with smooth transition (called in onNewIntent)
+     */
+    private void makeActivityVisibleWithTransition() {
+        // Method 1: Animate window alpha
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.alpha = 1.0f;
+        getWindow().setAttributes(params);
+        
+        // Method 2: Animate decorView
+        View decorView = getWindow().getDecorView();
+        decorView.setVisibility(View.VISIBLE);
+        ObjectAnimator.ofFloat(decorView, "alpha", 0.0f, 1.0f)
+            .setDuration(150) // 150ms fade-in
+            .start();
+        
+        // Method 3: Show root view
+        View rootView = findViewById(android.R.id.content);
+        if (rootView != null) {
+            rootView.setVisibility(View.VISIBLE);
+            rootView.setAlpha(1.0f);
+        }
+        
+        // Method 4: Show appView
+        if (appView != null && appView.getView() != null) {
+            appView.getView().setVisibility(View.VISIBLE);
+            appView.getView().setAlpha(1.0f);
+        }
+        
+        isActivityVisible = true;
+        Log.d(TAG, "✓ Activity made VISIBLE with fade-in animation");
+    }
+
+    /**
+     * Legacy method - kept for backwards compatibility
+     */
+    private void makeActivityInvisible() {
+        hideAllViews();
+        isActivityVisible = false;
+        Log.d(TAG, "Activity made INVISIBLE - preloading in background");
+    }
+
+    /**
+     * Legacy method - kept for backwards compatibility
+     */
+    private void makeActivityVisible() {
+        makeActivityVisibleWithTransition();
+    }
+
+    ```
+
