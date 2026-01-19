@@ -1287,3 +1287,16 @@ Follow this guide step-by-step, test thoroughly, and you'll have an app that fee
 **Document Version**: 1.0  
 **Last Updated**: January 19, 2026  
 **Author**: Implementation based on production-tested architecture
+
+
+```xml
+<style name="Theme.App.Invisible" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>```
